@@ -1,0 +1,2 @@
+scenario,line_1_5_pct,max_branch_pct,overloads,v_min_pu,v_max_pu,voltage_violations,slack_p_mw,slack_q_mvar,p_failed_or_unknown,q_failed_or_unknown,loss_mw
+after,58.858554624806736,58.858554624806736,0,1.00499416798092,1.0449999999999995,0,75.3355764520018,0.7129485644734928,0,0,6.335576459868823
