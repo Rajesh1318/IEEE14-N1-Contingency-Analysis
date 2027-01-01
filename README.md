@@ -18,6 +18,8 @@ Download [ieee14_dashboard.html](ieee14_dashboard.html) and open it locally in a
 | Redispatch with reactive limits | 6.05 | 58.70% | 1.0100–1.0900 | 9 |
 | Add voltage control | 6.34 | 58.86% | 1.0050–1.0450 | 0 |
 
+> **Bus 3 assumption.** In the original IEEE 14-bus system, bus 3 has a synchronous condenser. It cannot supply 50 MW of sustained active power. The corrective cases assume a dispatchable generator at bus 3. The base case and all 15 outage screenings keep its active output at 0 MW.
+
 Generation rose from 40 to 140 MW at bus 2 and from 0 to 50 MW at bus 3. Setting buses 1, 6 and 8 to 1.04 pu then cleared the remaining overvoltages at an additional loss of 0.29 MW. Final losses were 84.91% below the uncorrected outage value.
 
 ## Why the two rankings differ
@@ -28,10 +30,10 @@ Each Newton–Raphson AC power flow starts from the intact network with one of 1
 
 ## Reproduce the Python results
 
-Run these commands from the repository root in a Python environment. The scripts overwrite generated outputs, so use a working copy to preserve the original exports.
+Run these commands from the repository root using Python 3.12. The versions in [requirements.txt](requirements.txt) were tested in a fresh environment. The scripts overwrite generated outputs, so use a working copy to preserve the original exports.
 
 ```bash
-python -m pip install pandapower pandas networkx
+python -m pip install -r requirements.txt
 python ieee14_n1_pglib_ratings.py
 python ieee14_dashboard.py
 python ieee14_n1_redispatch.py

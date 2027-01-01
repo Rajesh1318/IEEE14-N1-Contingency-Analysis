@@ -1,0 +1,4 @@
+# Tested with Python 3.12
+pandapower==3.2.1
+pandas==2.2.3
+networkx==3.5

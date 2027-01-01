@@ -56,15 +56,22 @@ To rerun, open ieee14_n1_pglib_ratings.py in IDLE and press F5.
 
 TECHNICAL REPORT ADDENDUM - 31 December 2026
 
-VALIDATION (LIMITED)
+INITIAL CONSISTENCY CHECKS
 Base Vm versus MATPOWER 4.1 case14 bus data, both rounded to 3 decimals: bus 4 1.018 vs 1.019, bus 9 1.056 vs 1.056, bus 14 1.036 vs 1.036 pu.
 The reference values are case inputs; this is a coarse consistency check, not independent solver validation. Bus 4 differs by 0.001 when rounded.
 Dashboard 1-2 selection agrees with the ranking and matrix: L0 is OUT and L1 is 206.03%. This is an internal consistency check.
-Independent AC solver comparison and physical rating validation remain to be completed.
+
+MATPOWER 8.1 CROSS-VALIDATION
+Python and MATPOWER agreed within numerical tolerance on losses, voltage extrema, peak loading and severity for all 15 line outages.
+Convergence, violation counts, critical branches and rankings matched. The three corrective scenarios also agreed on the reported metrics.
+No reactive limit became binding after redispatch, so these cases did not test PV-to-PQ switching.
+The PGLib ratings are synthetic benchmarks. Physical equipment ratings remain unverified.
+See Validation/IEEE14_Validation_Report.pdf and Validation/Results/.
 
 ILLUSTRATIVE CORRECTIVE STUDIES
+In the original IEEE 14-bus system, bus 3 has a synchronous condenser. It cannot supply 50 MW of sustained active power. The corrective cases assume a dispatchable generator at bus 3. The base case and all 15 outage screenings keep its active output at 0 MW.
 For the 1-2 outage, redispatch to bus 2 = 140 MW and bus 3 = 50 MW was tested.
-Without Q limits, line 1-5 loading fell from 206.03% to 59.70%, but voltage violations rose from 6 to 9.
+Without Q limits, line 1-5 loading fell from 206.03% to 58.70%, but voltage violations rose from 6 to 9.
 The pre-redispatch Q-limited solve did not converge, even at 100 iterations; this is not proof of infeasibility.
 With Q limits, the post-redispatch solve converged.
 Setting targets at buses 1, 6 and 8 to 1.04 pu yielded 1.005-1.045 pu and no voltage violations.
